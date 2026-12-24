@@ -1,7 +1,6 @@
 /* ===== COLORS ===== */
 @define-color bg #222222;
-@define-color bg-alt #333333;
-@define-color bg-tray #383838;
+@define-color bg-alt #383838;
 
 @define-color fg #ebdbb2;
 @define-color fg-soft #fff4d2;
@@ -39,7 +38,7 @@
 }
 
 window#waybar {
-  background: none;
+  background: @bg;
   font-family: IosevkaTerm Nerd Font Propo;
   font-size: 12pt;
   font-weight: 900;
@@ -68,8 +67,8 @@ window#waybar {
 #battery.warning,
 #network,
 #clock {
-  border: 2pt solid @border;
   color: @fg-soft;
+  border: 2pt solid @border;
   background-color: @bg-alt;
   padding-right: 4.5pt;
 }
@@ -142,8 +141,8 @@ window#waybar {
 /* ===== TRAY ===== */
 #tray {
   color: @fg-soft;
-  background-color: @bg-tray;
   border: 2pt solid @border;
+  background-color: @bg-alt;
   padding: 0 6pt;
 }
 

@@ -3,8 +3,8 @@
   "height": 20,
   "spacing": 4,
   "margin-top": 5,
-  "margin-left": 5,
   "margin-right": 5,
+  "margin-left": 5,
   "modules-left": [
     "custom/launcher",
     "sway/workspaces",
@@ -14,10 +14,8 @@
     "sway/mode",
     "hyprland/submap"
   ],
-  "modules-center": [
-    "clock"
-  ],
   "modules-right": [
+    "tray",
     "network",
     "disk",
     "cpu",
@@ -25,7 +23,8 @@
     "backlight",
     "custom/memory",
     "pulseaudio",
-    "battery"
+    "battery",
+    "clock"
   ],
   "custom/launcher": {
     "format": "<span ></span>",
@@ -64,6 +63,7 @@
     "format": " {}",
     "max-length": 50
   },
+  // Modules configuration
   "hyprland/workspaces": {
     "disable-scroll": true,
     "active-only": false,

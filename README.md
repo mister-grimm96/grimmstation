@@ -96,12 +96,6 @@ bash "$HOME/workstationdots/grimmstation/install_scripts/install.sh"
 
 ![Sway](https://raw.githubusercontent.com/mister-grimm96/grimmstation-misc/refs/heads/main/screenshots/sway.png)
 
-### waybar themes
-
-- to launch the theme selector, press `mod+shift+s` then `b`
-
-![wabar themes](https://github.com/mister-grimm96/grimmstation-misc/blob/main/screenshots/waybarSwitching.gif?raw=true)
-
 ### One Launcher to rule them all : Rofi
 
 ![Launcher](https://github.com/mister-grimm96/grimmstation-misc/blob/main/screenshots/launcher.png?raw=true)
