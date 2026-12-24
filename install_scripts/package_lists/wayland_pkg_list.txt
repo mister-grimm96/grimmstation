@@ -8,6 +8,8 @@ swaybg
 sway
 swaylock
 xdg-desktop-portal-wlr
+hyprland
+xdg-desktop-portal-hyprland
 mako
 grim
 satty

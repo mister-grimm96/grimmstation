@@ -103,7 +103,9 @@ window#waybar {
 }
 
 #workspaces button.visible,
-#workspaces button.visible:hover {
+#workspaces button.visible:hover
+#workspaces button.active,
+#workspaces button.active:hover {
   color: @black;
   background: @green;
   border-color: @green-dark;
@@ -146,7 +148,8 @@ window#waybar {
 }
 
 /* ===== MODE ===== */
-#mode {
+#mode,
+#submap {
   color: @black;
   border: 2pt solid @blue-dark;
   background: @blue;

@@ -3,16 +3,21 @@
   "height": 20,
   "spacing": 4,
   "margin-top": 5,
-  "margin-right": 5,
   "margin-left": 5,
+  "margin-right": 5,
   "modules-left": [
     "custom/launcher",
     "sway/workspaces",
+    "hyprland/workspaces",
     "sway/window",
-    "sway/mode"
+    "hyprland/window",
+    "sway/mode",
+    "hyprland/submap"
+  ],
+  "modules-center": [
+    "clock"
   ],
   "modules-right": [
-    "tray",
     "network",
     "disk",
     "cpu",
@@ -20,8 +25,7 @@
     "backlight",
     "custom/memory",
     "pulseaudio",
-    "battery",
-    "clock"
+    "battery"
   ],
   "custom/launcher": {
     "format": "<span ></span>",
@@ -37,6 +41,7 @@
     "all-outputs": true,
     "warp-on-scroll": false,
     "format": "{icon}",
+    "tooltip": false,
     "format-icons": {
       "1": "<span>󰧨</span>",
       "2": "<span>󰈹</span>",
@@ -51,12 +56,40 @@
     }
   },
   "sway/window": {
-    "format": "<span color='#d3869b'>[󰣆]</span> {app_id}",
+    "format": "<span color='#f6c657' > 󰣆 </span>{app_id}",
     "separate-outputs": true,
-    "icon": false,
     "tooltip": false
   },
   "sway/mode": {
+    "format": " {}",
+    "max-length": 50
+  },
+  "hyprland/workspaces": {
+    "disable-scroll": true,
+    "active-only": false,
+    "all-outputs": true,
+    "warp-on-scroll": false,
+    "format": "{icon}",
+    "tooltip": false,
+    "format-icons": {
+      "1": "<span>󰧨</span>",
+      "2": "<span>󰈹</span>",
+      "3": "<span></span>",
+      "4": "<span></span>",
+      "5": "<span></span>",
+      "6": "<span>󰭛</span>",
+      "7": "<span>󱓷</span>",
+      "8": "<span>󰴘</span>",
+      "9": "<span>󰟝</span>",
+      "10": "<span>󰚀</span>"
+    }
+  },
+  "hyprland/window": {
+    "format": "<span color='#f6c657' > 󰣆 </span>{class}",
+    "separate-outputs": true,
+    "tooltip": false
+  },
+  "hyprland/submap": {
     "format": " {}",
     "max-length": 50
   },
@@ -65,11 +98,11 @@
     "spacing": 8
   },
   "disk": {
-    "format": "<span color='#ea6962'>[]</span> {free}",
+    "format": "<span color='#ea6962' >  </span>{free}",
     "interval": 20
   },
   "cpu": {
-    "format": "<span color='#e78a4e'>[]</span> {usage}%",
+    "format": "<span color='#e78a4e' >  </span>{usage}%",
     "tooltip": false,
     "interval": 1,
     "on-click-right": "~/.config/custom_scripts/launch_tui.sh btop"
@@ -83,7 +116,7 @@
   },
   "backlight": {
     // "device": "acpi_video1",
-    "format": "<span color='#f6c657'>[󰞏]</span> {percent}%",
+    "format": "<span color='#f6c657' > 󰞏 </span>{percent}%",
     "tooltip": false,
     "on-click-right": "~/.config/custom_scripts/wlsunset.sh"
   },
@@ -91,14 +124,14 @@
     "exec": "~/.config/waybar/scripts/memory_usage.sh",
     "interval": 2,
     "return-type": "json",
-    "format": "<span color='#458588'>[]</span> {}"
+    "format": "<span color='#458588' >  </span>{}"
   },
   "pulseaudio": {
     "scroll-step": 1,
-    "format": "<span color='#83a598'>[]</span> {volume}%",
-    "format-muted": "<span color='#ea6962'>[]</span> {volume}%",
-    "format-bluetooth": "<span color='#83a598'>[󰂰]</span> {volume}%",
-    "format-bluetooth-muted": "<span color='#ea6962'>[󰂲]</span> {volume}%",
+    "format": "<span color='#83a598' >  </span>{volume}%",
+    "format-muted": "<span color='#ea6962' >  </span>{volume}%",
+    "format-bluetooth": "<span color='#83a598' > 󰂰 </span>{volume}%",
+    "format-bluetooth-muted": "<span color='#ea6962' > 󰂲 </span>{volume}%",
     "format-source": "{volume}% ",
     "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
     "on-click-right": "~/.config/custom_scripts/launch_tui.sh wiremix",
@@ -127,28 +160,22 @@
       "󰂂",
       "󰁹"
     ],
-    "format": "<span color='#689d6a'>[{icon}]</span> {capacity}%",
-    "format-critical": "<span color='#cc241d'>[{icon}]</span> {capacity}%!!",
-    "format-warning": "<span color='#e78a4e'>[{icon}]</span> {capacity}%",
-    "format-full": "<span color='#689d6a'>[{icon}]</span> {capacity}%",
-    "format-charging": "<span color='#689d6a'>[󰂅]</span> {capacity}%",
-    "format-charging-warning": "<span color='#e78a4e'>[󰢝]</span> {capacity}%",
-    "format-charging-critical": "<span color='#cc241d'>[󰢜]</span> {capacity}%",
-    "format-plugged": "<span color='#689d6a'>[󰂅]</span> {capacity}%",
-    "format-alt": "<span color='#689d6a'>[󱧥]</span> {time}",
+    "format": "<span color='#689d6a' > {icon} </span>{capacity}%",
+    "format-critical": "<span color='#cc241d' > {icon} </span>{capacity}%!!",
+    "format-warning": "<span color='#e78a4e' > {icon} </span>{capacity}%",
+    "format-full": "<span color='#689d6a' > {icon} </span>{capacity}%",
+    "format-charging": "<span color='#689d6a' > 󰂅 </span>{capacity}%",
+    "format-charging-warning": "<span color='#e78a4e' > 󰢝 </span>{capacity}%",
+    "format-charging-critical": "<span color='#cc241d' > 󰢜 </span>{capacity}%",
+    "format-plugged": "<span color='#689d6a' > 󰂅 </span>{capacity}%",
+    "format-alt": "<span color='#689d6a' > 󱧥 </span>{time}",
     "tooltip": false
-  },
-  "clock": {
-    // "timezone": "America/New_York",
-    "format": "<span color='#8ec07c'>[]</span> {:%a %d | %H:%M}",
-    "tooltip": false,
-    "interval": 1
   },
   "network": {
     "interval": 2,
-    "format": "<span color='#d3869b'>[󱘖]</span> {bandwidthDownBits}",
-    "format-wifi": "<span color='#d3869b'>[{icon}]</span> {bandwidthDownBits}",
-    "format-ethernet": "<span color='#d3869b'>[󰈀]</span> {bandwidthDownBits}",
+    "format": "<span color='#d3869b'> 󱘖 </span>{bandwidthDownBits}",
+    "format-wifi": "<span color='#d3869b'> {icon} </span>{bandwidthDownBits}",
+    "format-ethernet": "<span color='#d3869b'> 󰈀 </span>{bandwidthDownBits}",
     "format-icons": [
       "󰤫",
       "󰤟",
@@ -160,5 +187,11 @@
     "states": {
       "normal": 25
     }
+  },
+  "clock": {
+    // "timezone": "America/New_York",
+    "format": "<span color='#8ec07c' >  </span>{:%a %d | %H:%M}",
+    "tooltip": false,
+    "interval": 1
   }
 }

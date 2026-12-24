@@ -125,9 +125,7 @@ hbox button[part="dialog-button"][dlgtype="accept"][label="Close tabs"] {
   border-color: #d8a657 !important;
 }
 
-.tab-audio-button {
-  display: none !important;
-}
+.tab-icon-overlay,
 .tab-close-button.close-icon {
   display: none !important;
 }

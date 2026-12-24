@@ -1,7 +1,7 @@
 ## **Descriptions:**
 
 - **OS:** Arch Linux
-- **Window Manager:** Sway
+- **Window Manager:** Sway, Hyprland
 - **Bar:** waybar
 - **Launcher:** Rofi
 - **Terminal:** Foot
@@ -20,8 +20,8 @@
 > [!IMPORTANT]
 >
 > - save all of your wallpapers in `$HOME/Pictures/backgrounds` directory (wallpaper scripts are designed that way)
-> - ⚠️ do not forget to change the settings related to your hardwares in `config/sway/devices.conf`
-> - please check the `varibles.conf` file of each window manager config directory at the beginning
+> - ⚠️ do not forget to change the settings related to your hardwares in `config/sway/devices.conf` and `~/.config/hypr/config/devices`
+> - please check the `varibles` file of each window manager config directory at the beginning
 > - store your bookmarks in "$HOME/.local/share/config_dotfiles/bookmarks/" directory in `.txt` files to make the bookmarks scripts work. Some examples are already provided
 
 ---
@@ -30,8 +30,8 @@
 
 ```sh
 mkdir -p "$HOME/workstationdots"
-[ -d "$HOME/workstationdots/swaystation" ] || git clone -b main https://github.com/mister-grimm96/swaystation "$HOME/workstationdots/swaystation" --depth=1
-bash "$HOME/workstationdots/swaystation/install_scripts/install.sh"
+[ -d "$HOME/workstationdots/grimmstation" ] || git clone -b main https://github.com/mister-grimm96/grimmstation "$HOME/workstationdots/grimmstation" --depth=1
+bash "$HOME/workstationdots/grimmstation/install_scripts/install.sh"
 ```
 
 - if you're already done installing the base archlinux just clone the repo in `$HOME/workstationdots` (create this dir if it doesn't exist)
@@ -94,33 +94,33 @@ bash "$HOME/workstationdots/swaystation/install_scripts/install.sh"
 
 ### workflow
 
-![Sway](https://github.com/mister-grimm96/swaystation-misc/blob/main/screenshots/sway.png?raw=true)
+![Sway](https://raw.githubusercontent.com/mister-grimm96/grimmstation-misc/refs/heads/main/screenshots/sway.png)
 
 ### waybar themes
 
 - to launch the theme selector, press `mod+shift+s` then `b`
 
-![wabar themes](https://github.com/mister-grimm96/swaystation-misc/blob/main/screenshots/waybarSwitching.gif?raw=true)
+![wabar themes](https://github.com/mister-grimm96/grimmstation-misc/blob/main/screenshots/waybarSwitching.gif?raw=true)
 
 ### One Launcher to rule them all : Rofi
 
-![Launcher](https://github.com/mister-grimm96/swaystation-misc/blob/main/screenshots/launcher.png?raw=true)
+![Launcher](https://github.com/mister-grimm96/grimmstation-misc/blob/main/screenshots/launcher.png?raw=true)
 
 ---
 
 ## Apps in each workspace
 
-| Workspace Number | Assigned Apps         |
+| Workspace Number |     Assigned Apps     |
 | :--------------: | :-------------------: |
-|        1         | Terminal              |
-|        2         | Browser               |
-|        3         | Development/Coding    |
-|        4         | File Manager          |
-|        5         | Chat                  |
-|        6         | Design tools          |
-|        7         | Office tools          |
-|        8         | video projects        |
-|        9         | games                 |
+|        1         |       Terminal        |
+|        2         |        Browser        |
+|        3         |  Development/Coding   |
+|        4         |     File Manager      |
+|        5         |         Chat          |
+|        6         |     Design tools      |
+|        7         |     Office tools      |
+|        8         |    video projects     |
+|        9         |         games         |
 |        10        | System tools and Misc |
 
 ---
@@ -131,6 +131,7 @@ bash "$HOME/workstationdots/swaystation/install_scripts/install.sh"
 > **Keymaps can be found within these files:**
 >
 > - swaywm : [swaywm keymaps](./config_dotfiles/config/sway/keymaps.conf)
+> - hyprland : [hyprland keymaps](./config_dotfiles/config/hypr/config/keymaps.lua)
 
 ---
 
@@ -148,24 +149,24 @@ bash "$HOME/workstationdots/swaystation/install_scripts/install.sh"
 
 ##### Start Page
 
-![nvim 1](https://github.com/mister-grimm96/swaystation-misc/blob/main/screenshots/neovim/1.png?raw=true)
+![nvim 1](https://raw.githubusercontent.com/mister-grimm96/grimmstation-misc/refs/heads/main/screenshots/neovim/1.png)
 
 ##### File Tree : mini.files
 
-![nvim 2](https://github.com/mister-grimm96/swaystation-misc/blob/main/screenshots/neovim/2.png?raw=true)
+![nvim 2](https://raw.githubusercontent.com/mister-grimm96/grimmstation-misc/refs/heads/main/screenshots/neovim/2.png)
 
 ##### Fuzzy Finder: Snacks.nvim
 
-![nvim 6](https://github.com/mister-grimm96/swaystation-misc/blob/main/screenshots/neovim/6.png?raw=true)
+![nvim 6](https://raw.githubusercontent.com/mister-grimm96/grimmstation-misc/refs/heads/main/screenshots/neovim/6.png)
 
 ##### LSP Support and Autocompletion support
 
-![nvim 3](https://github.com/mister-grimm96/swaystation-misc/blob/main/screenshots/neovim/3.png?raw=true)
+![nvim 3](https://raw.githubusercontent.com/mister-grimm96/grimmstation-misc/refs/heads/main/screenshots/neovim/3.png)
 
 ##### Gitsigns plugin for visual git status
 
-![nvim 4](https://github.com/mister-grimm96/swaystation-misc/blob/main/screenshots/neovim/4.png?raw=true)
+![nvim 4](https://raw.githubusercontent.com/mister-grimm96/grimmstation-misc/refs/heads/main/screenshots/neovim/4.png)
 
 ##### Plugin Manager : Lazy and LSP manager : Mason
 
-![nvim 5](https://github.com/mister-grimm96/swaystation-misc/blob/main/screenshots/neovim/4.png?raw=true)
+![nvim 5](https://raw.githubusercontent.com/mister-grimm96/grimmstation-misc/refs/heads/main/screenshots/neovim/5.png)
