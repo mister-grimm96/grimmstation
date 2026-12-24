@@ -3,6 +3,7 @@ return {
 	event = { "InsertEnter", "LspAttach" },
 	opts = {
 		formatters_by_ft = {
+			bash = { "shfmt" },
 			javascript = { "biome" },
 			typescript = { "biome" },
 			javascriptreact = { "biome" },

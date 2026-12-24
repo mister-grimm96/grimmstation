@@ -25,6 +25,7 @@ return {
 			ensure_installed = {
 				-- you can turn off/on auto_update per tool
 				{ "bash-language-server" },
+				{ "shfmt" },
 				{ "lua-language-server" },
 				{ "vim-language-server" },
 				{ "stylua" },
