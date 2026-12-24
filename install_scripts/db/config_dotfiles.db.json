@@ -26,7 +26,7 @@
   },
   {
     "name": "waybar",
-    "config_src": "$HOME/.local/share/config_dotfiles/config/waybar",
+    "config_src": "$HOME/.local/share/config_dotfiles/config/waybar_configs/waybar_block_4",
     "config_des": "$HOME/.config/waybar"
   },
   {
