@@ -1,27 +1,51 @@
 ---@diagnostic disable: undefined-global
-hl.curve("default", { type = "bezier", points = { { 0.12, 0.92 }, { 0.08, 1.0 } } })
-hl.curve("wind", { type = "bezier", points = { { 0.12, 0.92 }, { 0.08, 1.0 } } })
-hl.curve("overshot", { type = "bezier", points = { { 0.18, 0.95 }, { 0.22, 1.03 } } })
-hl.curve("linear", { type = "bezier", points = { { 1, 1 }, { 1, 1 } } })
 
-hl.animation({ leaf = "windows", enabled = true, speed = 4, bezier = "wind", style = "popin 60%" })
-hl.animation({ leaf = "windowsIn", enabled = true, speed = 4, bezier = "overshot", style = "popin 60%" })
-hl.animation({ leaf = "windowsOut", enabled = true, speed = 2, bezier = "overshot", style = "popin 60%" })
-hl.animation({ leaf = "windowsMove", enabled = true, speed = 4, bezier = "overshot", style = "slide" })
-hl.animation({ leaf = "layers", enabled = true, speed = 4, bezier = "default", style = "popin" })
-hl.animation({ leaf = "fadeIn", enabled = true, speed = 4, bezier = "default" })
-hl.animation({ leaf = "fadeOut", enabled = true, speed = 4, bezier = "default" })
-hl.animation({ leaf = "fadeSwitch", enabled = true, speed = 4, bezier = "default" })
-hl.animation({ leaf = "fadeShadow", enabled = true, speed = 4, bezier = "default" })
-hl.animation({ leaf = "fadeDim", enabled = true, speed = 4, bezier = "default" })
-hl.animation({ leaf = "fadeLayers", enabled = true, speed = 4, bezier = "default" })
-hl.animation({ leaf = "workspaces", enabled = true, speed = 4, bezier = "overshot", style = "slide" })
-hl.animation({
-	leaf = "specialWorkspace",
-	enabled = true,
-	speed = 4,
-	bezier = "overshot",
-	style = "slidefadevert 100%",
-})
-hl.animation({ leaf = "border", enabled = true, speed = 1, bezier = "linear" })
-hl.animation({ leaf = "borderangle", enabled = true, speed = 24, bezier = "linear", style = "loop" })
+-- curves
+local function define_curve(name, p1, p2)
+	hl.curve(name, {
+		type = "bezier",
+		points = { p1, p2 },
+	})
+end
+
+define_curve("default", { 0.12, 0.92 }, { 0.08, 1.0 })
+define_curve("wind", { 0.12, 0.92 }, { 0.08, 1.0 })
+define_curve("overshot", { 0.18, 0.95 }, { 0.22, 1.03 })
+define_curve("linear", { 1, 1 }, { 1, 1 })
+
+-- animation settings
+local function animate(leaf, speed, bezier, style, enabled)
+	hl.animation({
+		leaf = leaf,
+		enabled = enabled ~= false,
+		speed = speed,
+		bezier = bezier,
+		style = style,
+	})
+end
+
+local animations = {
+	{ "windows", 4, "wind", "popin 60%" },
+	{ "windowsIn", 4, "overshot", "popin 60%" },
+	{ "windowsOut", 2, "overshot", "popin 60%" },
+	{ "windowsMove", 4, "overshot", "slide" },
+
+	{ "layers", 4, "default", "popin" },
+
+	{ "fadeIn", 4, "default" },
+	{ "fadeOut", 4, "default" },
+	{ "fadeSwitch", 4, "default" },
+	{ "fadeShadow", 4, "default" },
+	{ "fadeDim", 4, "default" },
+	{ "fadeLayers", 4, "default" },
+
+	{ "workspaces", 4, "overshot", "slide" },
+	{ "specialWorkspace", 4, "overshot", "slidefadevert 100%" },
+
+	{ "border", 1, "linear" },
+	{ "borderangle", 24, "linear", "loop" },
+}
+
+for _, animation in ipairs(animations) do
+	animate(table.unpack(animation))
+end

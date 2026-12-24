@@ -55,7 +55,7 @@ end
 -- })
 
 -- Regex patterns
-local re = {
+local regex = {
 	gimp = "(?i).*gimp.*",
 	satty = "(?i).*satty.*",
 	blueman_pavu = "(?i).*(blueman-manager|pavucontrol).*",
@@ -71,7 +71,7 @@ local re = {
 -- Center already-floating windows, except GIMP
 hl.window_rule({
 	match = {
-		class = "negative:" .. re.gimp,
+		class = "negative:" .. regex.gimp,
 		float = true,
 	},
 	center = true,
@@ -80,29 +80,29 @@ hl.window_rule({
 -- Satty
 hl.window_rule({
 	match = {
-		class = re.satty,
-		title = re.satty,
+		class = regex.satty,
+		title = regex.satty,
 	},
 	tile = true,
 })
 
 hl.window_rule({
 	match = {
-		class = re.satty,
-		title = re.satty,
+		class = regex.satty,
+		title = regex.satty,
 	},
 	fullscreen_state = "2 0",
 })
 
 -- Floating applications
-floating_app(re.blueman_pavu)
+floating_app(regex.blueman_pavu)
 
 -- XDG desktop portal
-app_rule(re.portal, {
+app_rule(regex.portal, {
 	float = true,
 })
 
-app_rule(re.portal, {
+app_rule(regex.portal, {
 	center = true,
 	size = {
 		"monitor_w * 0.73",
@@ -113,20 +113,20 @@ app_rule(re.portal, {
 })
 
 -- Telegram file chooser
-dialog_rule(re.telegram, "(?i).*choose file.*")
+dialog_rule(regex.telegram, "(?i).*choose file.*")
 
 -- LibreOffice open dialog
-dialog_rule(re.soffice, "^Open$")
+dialog_rule(regex.soffice, "^Open$")
 
 -- qBittorrent
-app_rule(re.qbittorrent, {
+app_rule(regex.qbittorrent, {
 	float = true,
 	center = true,
 }, {
 	initial_title = "negative:(?i).*qbittorrent v.*",
 })
 
-app_rule(re.qbittorrent, {
+app_rule(regex.qbittorrent, {
 	size = {
 		"monitor_w * 0.73",
 		"monitor_h * 0.75",
@@ -136,14 +136,14 @@ app_rule(re.qbittorrent, {
 })
 
 -- GIMP
-app_rule(re.gimp, {
+app_rule(regex.gimp, {
 	float = true,
 	center = true,
 }, {
 	initial_title = "negative:(?i).*gnu image manipulation program.*",
 })
 
-app_rule(re.gimp, {
+app_rule(regex.gimp, {
 	size = {
 		"monitor_w * 0.73",
 		"monitor_h * 0.75",
@@ -153,14 +153,14 @@ app_rule(re.gimp, {
 })
 
 -- Inkscape
-app_rule(re.inkscape, {
+app_rule(regex.inkscape, {
 	float = true,
 	center = true,
 }, {
 	initial_title = "negative:(?i).*new document.*",
 })
 
-app_rule(re.inkscape, {
+app_rule(regex.inkscape, {
 	size = {
 		"monitor_w * 0.73",
 		"monitor_h * 0.75",
@@ -170,7 +170,7 @@ app_rule(re.inkscape, {
 })
 
 -- OBS
-app_rule(re.obs, {
+app_rule(regex.obs, {
 	float = true,
 	center = true,
 }, {
@@ -178,4 +178,4 @@ app_rule(re.obs, {
 })
 
 -- LocalSend file chooser
-dialog_rule(re.localsend, "(?i).*open file.*")
+dialog_rule(regex.localsend, "(?i).*open file.*")
